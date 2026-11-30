@@ -618,8 +618,8 @@
                 <div class="grid grid-cols-2 gap-3.5 w-full my-2.5">
                     <!-- Left Kitten Holding Red Heart -->
                     <div id="gif-box-s4-left" onclick="openCustomizeToSlot('input-gif-s4-left')" title="Tap to set left GIF" class="neu-inset-pink aspect-square rounded-[24px] p-2 flex items-center justify-center overflow-hidden relative cursor-pointer group">
-                        <img id="gif-img-s4-left" src="" alt="Screen 4 left custom GIF" class="hidden w-full h-full object-cover rounded-[18px] z-10" onerror="handleGifError('s4-left')" />
-                        <svg id="svg-s4-left" class="w-full h-full" viewBox="0 0 140 140" fill="none">
+                        <img id="gif-img-s4-left" src="R.gif" alt="Screen 4 left custom GIF" class="w-full h-full object-cover rounded-[18px] z-10" onerror="handleGifError('s4-left')" />
+                        <svg id="svg-s4-left" class="w-full h-full hidden" viewBox="0 0 140 140" fill="none">
                             <g class="anim-float" transform="translate(70, 78)">
                                 <ellipse cx="0" cy="42" rx="28" ry="5" fill="#e8aec5" opacity="0.4"/>
                                 <!-- Ears -->
@@ -647,8 +647,8 @@
 
                     <!-- Right Kitten Holding Red Heart -->
                     <div id="gif-box-s4-right" onclick="openCustomizeToSlot('input-gif-s4-right')" title="Tap to set right GIF" class="neu-inset-lavender aspect-square rounded-[24px] p-2 flex items-center justify-center overflow-hidden relative cursor-pointer group">
-                        <img id="gif-img-s4-right" src="" alt="Screen 4 right custom GIF" class="hidden w-full h-full object-cover rounded-[18px] z-10" onerror="handleGifError('s4-right')" />
-                        <svg id="svg-s4-right" class="w-full h-full" viewBox="0 0 140 140" fill="none">
+                        <img id="gif-img-s4-right" src="S.gif" alt="Screen 4 right custom GIF" class="w-full h-full object-cover rounded-[18px] z-10" onerror="handleGifError('s4-right')" />
+                        <svg id="svg-s4-right" class="w-full h-full hidden" viewBox="0 0 140 140" fill="none">
                             <g class="anim-float" style="animation-delay: 0.7s;" transform="translate(70, 78)">
                                 <ellipse cx="0" cy="42" rx="28" ry="5" fill="#cbb6eb" opacity="0.4"/>
                                 <!-- Ears -->
@@ -783,11 +783,11 @@ For hurting you and making you feel upset, I'm truly sorry. I never wanted to be
                     <div class="grid grid-cols-2 gap-2">
                         <div>
                             <label class="block text-[11px] font-semibold text-gray-600 mb-0.5">Screen 4 Left Box GIF</label>
-                            <input id="input-gif-s4-left" type="text" placeholder="https://..." class="w-full rounded-xl border border-pink-200 bg-white px-2.5 py-1.5 text-xs text-gray-700 focus:outline-none focus:ring-2 focus:ring-pink-300">
+                            <input id="input-gif-s4-left" type="text" value="R.gif" placeholder="R.gif or https://..." class="w-full rounded-xl border border-pink-200 bg-white px-2.5 py-1.5 text-xs text-gray-700 focus:outline-none focus:ring-2 focus:ring-pink-300">
                         </div>
                         <div>
                             <label class="block text-[11px] font-semibold text-gray-600 mb-0.5">Screen 4 Right Box GIF</label>
-                            <input id="input-gif-s4-right" type="text" placeholder="https://..." class="w-full rounded-xl border border-purple-200 bg-white px-2.5 py-1.5 text-xs text-gray-700 focus:outline-none focus:ring-2 focus:ring-purple-300">
+                            <input id="input-gif-s4-right" type="text" value="S.gif" placeholder="S.gif or https://..." class="w-full rounded-xl border border-purple-200 bg-white px-2.5 py-1.5 text-xs text-gray-700 focus:outline-none focus:ring-2 focus:ring-purple-300">
                         </div>
                     </div>
                 </div>
@@ -842,8 +842,8 @@ For hurting you and making you feel upset, I'm truly sorry. I never wanted to be
             s1Sub: "Can we talk for a moment? There's something important I want to tell you.",
             gifS1: "P.gif",
             gifS2: "Q.gif",
-            gifS4Left: "",
-            gifS4Right: "",
+            gifS4Left: "R.gif",
+            gifS4Right: "S.gif",
             s2Sub: "I know I hurt you... and I've been feeling bad about it.",
             pill1: "I messed up... and I'm really sorry for that.",
             pill2: "I promise I'll be better for you.",

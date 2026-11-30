@@ -320,9 +320,12 @@
             <!-- ================= SCREEN 1: HEY CUTIEPIE ================= -->
             <section id="screen-1" class="screen-pane screen-active flex-1 flex flex-col justify-between items-center text-center">
                 <!-- Recessed Soft Pink Illustration Box -->
-                <div class="neu-inset-pink w-full h-64 rounded-[26px] relative overflow-hidden flex items-center justify-center p-4">
-                    <!-- Floating Hearts & Cherry Blossoms -->
-                    <svg class="w-full h-full" viewBox="0 0 300 220" fill="none">
+                <div id="gif-box-s1" class="neu-inset-pink w-full h-64 rounded-[26px] relative overflow-hidden flex items-center justify-center p-4">
+                    <!-- Custom GIF Image (defaults to P.gif; falls back to SVG if not found) -->
+                    <img id="gif-img-s1" src="P.gif" alt="Screen 1 custom GIF" class="w-full h-full object-contain rounded-[20px] z-10" onerror="handleGifError('s1')" />
+
+                    <!-- Floating Hearts & Cherry Blossoms (fallback SVG illustration) -->
+                    <svg id="svg-s1" class="w-full h-full hidden" viewBox="0 0 300 220" fill="none">
                         <!-- Soft sparkles -->
                         <circle cx="48" cy="42" r="3" fill="#ffffff" opacity="0.8"/>
                         <circle cx="255" cy="55" r="2.5" fill="#ffffff" opacity="0.85"/>
@@ -398,6 +401,11 @@
                             <path d="M0 34 C-12 25, -16 17, -10 11 C-6 7, -1 9, 0 13 C1 9, 6 7, 10 11 C16 17, 12 25, 0 34 Z" fill="#ff6b95" class="anim-heartbeat"/>
                         </g>
                     </svg>
+
+                    <!-- Quick GIF Trigger Badge on Screen 1 -->
+                    <button type="button" onclick="event.stopPropagation(); openCustomizeToSlot('input-gif-s1');" title="Set GIF for Screen 1" class="z-20 absolute bottom-2.5 right-2.5 bg-white/85 hover:bg-white text-pink-600 text-[11px] font-bold px-2.5 py-1 rounded-full shadow-sm border border-pink-100 transition">
+                        + GIF
+                    </button>
                 </div>
 
                 <!-- Text Content -->
@@ -421,8 +429,11 @@
             <!-- ================= SCREEN 2: SAD / APOLOGETIC KITTEN ================= -->
             <section id="screen-2" class="screen-pane screen-hidden flex-1 flex flex-col justify-between items-center text-center">
                 <!-- Recessed Soft Lavender Illustration Box -->
-                <div class="neu-inset-lavender w-full h-64 rounded-[26px] relative overflow-hidden flex items-center justify-center p-4">
-                    <svg class="w-full h-full" viewBox="0 0 300 220" fill="none">
+                <div id="gif-box-s2" class="neu-inset-lavender w-full h-64 rounded-[26px] relative overflow-hidden flex items-center justify-center p-4">
+                    <!-- Custom GIF Image (defaults to Q.gif; falls back to SVG if not found) -->
+                    <img id="gif-img-s2" src="Q.gif" alt="Screen 2 custom GIF" class="w-full h-full object-contain rounded-[20px] z-10" onerror="handleGifError('s2')" />
+
+                    <svg id="svg-s2" class="w-full h-full hidden" viewBox="0 0 300 220" fill="none">
                         <!-- Floating Purple / Lavender Hearts -->
                         <g class="anim-heart">
                             <path d="M52 72 C41 64, 37 56, 42 50 C46 46, 50 48, 52 51 C54 48, 58 46, 62 50 C67 56, 63 64, 52 72 Z" fill="#a879ff"/>
@@ -484,6 +495,11 @@
                             <ellipse cx="28" cy="6" rx="11" ry="13" transform="rotate(18 28 6)" fill="#ffffff" stroke="#e4d8f5" stroke-width="2"/>
                         </g>
                     </svg>
+
+                    <!-- Quick GIF Trigger Badge on Screen 2 -->
+                    <button type="button" onclick="event.stopPropagation(); openCustomizeToSlot('input-gif-s2');" title="Set GIF for Screen 2" class="z-20 absolute bottom-2.5 right-2.5 bg-white/85 hover:bg-white text-purple-600 text-[11px] font-bold px-2.5 py-1 rounded-full shadow-sm border border-purple-100 transition">
+                        + GIF
+                    </button>
                 </div>
 
                 <!-- Apology Subtext -->
@@ -601,8 +617,9 @@
                 <!-- Top Row: Two Side-by-Side Rounded Square Kitten Windows -->
                 <div class="grid grid-cols-2 gap-3.5 w-full my-2.5">
                     <!-- Left Kitten Holding Red Heart -->
-                    <div class="neu-inset-pink aspect-square rounded-[24px] p-2 flex items-center justify-center overflow-hidden">
-                        <svg class="w-full h-full" viewBox="0 0 140 140" fill="none">
+                    <div id="gif-box-s4-left" onclick="openCustomizeToSlot('input-gif-s4-left')" title="Tap to set left GIF" class="neu-inset-pink aspect-square rounded-[24px] p-2 flex items-center justify-center overflow-hidden relative cursor-pointer group">
+                        <img id="gif-img-s4-left" src="" alt="Screen 4 left custom GIF" class="hidden w-full h-full object-cover rounded-[18px] z-10" onerror="handleGifError('s4-left')" />
+                        <svg id="svg-s4-left" class="w-full h-full" viewBox="0 0 140 140" fill="none">
                             <g class="anim-float" transform="translate(70, 78)">
                                 <ellipse cx="0" cy="42" rx="28" ry="5" fill="#e8aec5" opacity="0.4"/>
                                 <!-- Ears -->
@@ -623,11 +640,15 @@
                                 <path d="M0 32 C-16 20, -22 10, -14 2 C-9 -3, -2 0, 0 5 C2 0, 9 -3, 14 2 C22 10, 16 20, 0 32 Z" fill="#ff4d6d" class="anim-heartbeat"/>
                             </g>
                         </svg>
+                        <span class="z-20 opacity-0 group-hover:opacity-100 transition-opacity absolute bottom-1.5 right-1.5 bg-white/90 text-pink-600 text-[10px] font-bold px-2 py-0.5 rounded-full shadow-sm">
+                            GIF
+                        </span>
                     </div>
 
                     <!-- Right Kitten Holding Red Heart -->
-                    <div class="neu-inset-lavender aspect-square rounded-[24px] p-2 flex items-center justify-center overflow-hidden">
-                        <svg class="w-full h-full" viewBox="0 0 140 140" fill="none">
+                    <div id="gif-box-s4-right" onclick="openCustomizeToSlot('input-gif-s4-right')" title="Tap to set right GIF" class="neu-inset-lavender aspect-square rounded-[24px] p-2 flex items-center justify-center overflow-hidden relative cursor-pointer group">
+                        <img id="gif-img-s4-right" src="" alt="Screen 4 right custom GIF" class="hidden w-full h-full object-cover rounded-[18px] z-10" onerror="handleGifError('s4-right')" />
+                        <svg id="svg-s4-right" class="w-full h-full" viewBox="0 0 140 140" fill="none">
                             <g class="anim-float" style="animation-delay: 0.7s;" transform="translate(70, 78)">
                                 <ellipse cx="0" cy="42" rx="28" ry="5" fill="#cbb6eb" opacity="0.4"/>
                                 <!-- Ears -->
@@ -652,6 +673,9 @@
                                 <path d="M0 32 C-16 20, -22 10, -14 2 C-9 -3, -2 0, 0 5 C2 0, 9 -3, 14 2 C22 10, 16 20, 0 32 Z" fill="#ff4d6d" class="anim-heartbeat" style="animation-delay: 0.4s;"/>
                             </g>
                         </svg>
+                        <span class="z-20 opacity-0 group-hover:opacity-100 transition-opacity absolute bottom-1.5 right-1.5 bg-white/90 text-purple-600 text-[10px] font-bold px-2 py-0.5 rounded-full shadow-sm">
+                            GIF
+                        </span>
                     </div>
                 </div>
 
@@ -745,6 +769,29 @@ For hurting you and making you feel upset, I'm truly sorry. I never wanted to be
                     <textarea id="input-s1-sub" rows="2" class="w-full rounded-xl border border-pink-200 bg-white/80 px-3.5 py-2 text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-pink-300">Can we talk for a moment? There's something important I want to tell you.</textarea>
                 </div>
 
+                <!-- Custom GIF URLs Section -->
+                <div class="grid grid-cols-1 gap-2.5 bg-purple-50/60 p-3 rounded-2xl border border-purple-100">
+                    <span class="text-xs font-bold text-purple-700">Custom GIF URLs or Filenames (leave blank for cute SVG)</span>
+                    <div>
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-0.5">Screen 1 Greeting GIF</label>
+                        <input id="input-gif-s1" type="text" value="P.gif" placeholder="P.gif or https://..." class="w-full rounded-xl border border-pink-200 bg-white px-3 py-1.5 text-xs text-gray-700 focus:outline-none focus:ring-2 focus:ring-pink-300">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-0.5">Screen 2 Apology GIF</label>
+                        <input id="input-gif-s2" type="text" value="Q.gif" placeholder="Q.gif or https://..." class="w-full rounded-xl border border-purple-200 bg-white px-3 py-1.5 text-xs text-gray-700 focus:outline-none focus:ring-2 focus:ring-purple-300">
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label class="block text-[11px] font-semibold text-gray-600 mb-0.5">Screen 4 Left Box GIF</label>
+                            <input id="input-gif-s4-left" type="text" placeholder="https://..." class="w-full rounded-xl border border-pink-200 bg-white px-2.5 py-1.5 text-xs text-gray-700 focus:outline-none focus:ring-2 focus:ring-pink-300">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-semibold text-gray-600 mb-0.5">Screen 4 Right Box GIF</label>
+                            <input id="input-gif-s4-right" type="text" placeholder="https://..." class="w-full rounded-xl border border-purple-200 bg-white px-2.5 py-1.5 text-xs text-gray-700 focus:outline-none focus:ring-2 focus:ring-purple-300">
+                        </div>
+                    </div>
+                </div>
+
                 <div>
                     <label class="block text-xs font-bold text-gray-600 mb-1">Apology Subtext (Screen 2)</label>
                     <textarea id="input-s2-sub" rows="2" class="w-full rounded-xl border border-purple-200 bg-white/80 px-3.5 py-2 text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-purple-300">I know I hurt you... and I've been feeling bad about it.</textarea>
@@ -789,10 +836,14 @@ For hurting you and making you feel upset, I'm truly sorry. I never wanted to be
         let soundEnabled = true;
         let audioCtx = null;
 
-        // Default Messages (matching the video)
+        // Default Messages & GIFs
         const DEFAULT_CONTENT = {
             s1Title: "Hey Cutiepie",
             s1Sub: "Can we talk for a moment? There's something important I want to tell you.",
+            gifS1: "P.gif",
+            gifS2: "Q.gif",
+            gifS4Left: "",
+            gifS4Right: "",
             s2Sub: "I know I hurt you... and I've been feeling bad about it.",
             pill1: "I messed up... and I'm really sorry for that.",
             pill2: "I promise I'll be better for you.",
@@ -821,7 +872,6 @@ For hurting you and making you feel upset, I'm truly sorry. I never wanted to be
 
                 osc.type = type;
                 osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-                // Slight sweet upward pitch glide
                 osc.frequency.exponentialRampToValueAtTime(freq * 1.015, audioCtx.currentTime + duration);
 
                 gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
@@ -842,16 +892,13 @@ For hurting you and making you feel upset, I'm truly sorry. I never wanted to be
          * Navigate smoothly between the 4 screens
          */
         function goToScreen(stepNumber) {
-            // Collapse final letter if leaving screen 4
             if (isLetterExpanded && stepNumber !== 4) {
                 collapseLetter();
             }
 
-            // Play ascending soft notes
             const notes = [523.25, 587.33, 659.25, 783.99];
             playSoftChime(notes[stepNumber - 1] || 523.25);
 
-            // Toggle visibility classes
             for (let i = 1; i <= 4; i++) {
                 const el = document.getElementById(`screen-${i}`);
                 if (i === stepNumber) {
@@ -863,7 +910,6 @@ For hurting you and making you feel upset, I'm truly sorry. I never wanted to be
                 }
             }
 
-            // Update progress indicator dots
             document.querySelectorAll('#stepDots span').forEach(dot => {
                 const dotStep = parseInt(dot.getAttribute('data-dot'), 10);
                 if (dotStep === stepNumber) {
@@ -893,17 +939,14 @@ For hurting you and making you feel upset, I'm truly sorry. I never wanted to be
 
                 frontEl.classList.add('hidden');
                 backEl.classList.remove('hidden');
-                // Trigger reflow for smooth opacity fade-in
                 requestAnimationFrame(() => {
                     backEl.classList.remove('opacity-0');
                     backEl.classList.add('opacity-100');
                 });
             } else {
-                // Gentle chime if tapped again
                 playSoftChime(659.25, 'sine', 0.2);
             }
 
-            // Check if all 3 pills are revealed to highlight "My message →" button
             const revealedCount = revealedPills.filter(Boolean).length;
             const nextBtn = document.getElementById('myMessageBtn');
             const hintText = document.getElementById('tapHintText');
@@ -919,7 +962,6 @@ For hurting you and making you feel upset, I'm truly sorry. I never wanted to be
 
         /**
          * Handle "My message →" button on Step 3
-         * Gives a gentle playful shake hint if none have been tapped yet, or proceeds if user taps again
          */
         let nudgeShown = false;
         function handleStep3Next() {
@@ -929,7 +971,7 @@ For hurting you and making you feel upset, I'm truly sorry. I never wanted to be
                 playSoftChime(392.00, 'sine', 0.25);
                 const container = document.getElementById('pillsContainer');
                 container.classList.remove('anim-shake');
-                void container.offsetWidth; // trigger reflow
+                void container.offsetWidth;
                 container.classList.add('anim-shake');
                 document.getElementById('tapHintText').textContent = "Tap the hearts first! 💕";
                 return;
@@ -1017,6 +1059,54 @@ For hurting you and making you feel upset, I'm truly sorry. I never wanted to be
         });
 
         /**
+         * Apply or clear a custom GIF for a specific slot ('s1', 's2', 's4-left', 's4-right')
+         */
+        function applyGifSlot(slot, url) {
+            const imgEl = document.getElementById(`gif-img-${slot}`);
+            const svgEl = document.getElementById(`svg-${slot}`);
+            if (!imgEl || !svgEl) return;
+
+            const trimmed = (url || '').trim();
+            if (trimmed) {
+                imgEl.src = trimmed;
+                imgEl.classList.remove('hidden');
+                svgEl.classList.add('hidden');
+            } else {
+                imgEl.removeAttribute('src');
+                imgEl.classList.add('hidden');
+                svgEl.classList.remove('hidden');
+            }
+        }
+
+        /**
+         * Fallback to the built-in SVG character if a GIF URL fails to load
+         */
+        function handleGifError(slot) {
+            const imgEl = document.getElementById(`gif-img-${slot}`);
+            const svgEl = document.getElementById(`svg-${slot}`);
+            if (imgEl && svgEl) {
+                imgEl.classList.add('hidden');
+                svgEl.classList.remove('hidden');
+            }
+        }
+
+        /**
+         * Open the Personalize modal and focus a specific GIF URL input
+         */
+        function openCustomizeToSlot(inputId) {
+            playSoftChime(587.33, 'sine', 0.2);
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            const targetInput = document.getElementById(inputId);
+            if (targetInput) {
+                setTimeout(() => {
+                    targetInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    targetInput.focus();
+                }, 80);
+            }
+        }
+
+        /**
          * Customization Modal Logic
          */
         const modal = document.getElementById('customizeModal');
@@ -1037,6 +1127,10 @@ For hurting you and making you feel upset, I'm truly sorry. I never wanted to be
 
             const s1Title = document.getElementById('input-s1-title').value.trim() || DEFAULT_CONTENT.s1Title;
             const s1Sub = document.getElementById('input-s1-sub').value.trim() || DEFAULT_CONTENT.s1Sub;
+            const gifS1 = document.getElementById('input-gif-s1').value.trim();
+            const gifS2 = document.getElementById('input-gif-s2').value.trim();
+            const gifS4Left = document.getElementById('input-gif-s4-left').value.trim();
+            const gifS4Right = document.getElementById('input-gif-s4-right').value.trim();
             const s2Sub = document.getElementById('input-s2-sub').value.trim() || DEFAULT_CONTENT.s2Sub;
             const p1 = document.getElementById('input-pill-1').value.trim() || DEFAULT_CONTENT.pill1;
             const p2 = document.getElementById('input-pill-2').value.trim() || DEFAULT_CONTENT.pill2;
@@ -1046,6 +1140,10 @@ For hurting you and making you feel upset, I'm truly sorry. I never wanted to be
 
             document.getElementById('display-s1-title').textContent = s1Title;
             document.getElementById('display-s1-sub').textContent = s1Sub;
+            applyGifSlot('s1', gifS1);
+            applyGifSlot('s2', gifS2);
+            applyGifSlot('s4-left', gifS4Left);
+            applyGifSlot('s4-right', gifS4Right);
             document.getElementById('display-s2-sub').textContent = s2Sub;
             document.getElementById('display-pill-1').textContent = p1;
             document.getElementById('display-pill-2').textContent = p2;
@@ -1061,6 +1159,10 @@ For hurting you and making you feel upset, I'm truly sorry. I never wanted to be
         document.getElementById('resetDefaultsBtn').addEventListener('click', () => {
             document.getElementById('input-s1-title').value = DEFAULT_CONTENT.s1Title;
             document.getElementById('input-s1-sub').value = DEFAULT_CONTENT.s1Sub;
+            document.getElementById('input-gif-s1').value = DEFAULT_CONTENT.gifS1;
+            document.getElementById('input-gif-s2').value = DEFAULT_CONTENT.gifS2;
+            document.getElementById('input-gif-s4-left').value = DEFAULT_CONTENT.gifS4Left;
+            document.getElementById('input-gif-s4-right').value = DEFAULT_CONTENT.gifS4Right;
             document.getElementById('input-s2-sub').value = DEFAULT_CONTENT.s2Sub;
             document.getElementById('input-pill-1').value = DEFAULT_CONTENT.pill1;
             document.getElementById('input-pill-2').value = DEFAULT_CONTENT.pill2;
